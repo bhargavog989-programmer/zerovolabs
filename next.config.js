@@ -43,23 +43,6 @@ const nextConfig = {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=()'
           },
-          // Cache control for static assets
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable'
-          }
-        ],
-      },
-      // Cache HTML pages but with a lower TTL for revalidation
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'filetype',
-            value: ['html'],
-          }
-        ],
-        headers: [
           {
             key: 'Cache-Control',
             value: 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800'
