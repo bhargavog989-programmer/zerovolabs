@@ -1,6 +1,7 @@
 "use client"
 
 import type React from "react"
+import type { Metadata } from "next"
 import { useEffect, useRef, useState } from "react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -8,6 +9,21 @@ import { Mail, MapPin, Phone, Send, CheckCircle, AlertCircle } from "lucide-reac
 import { sendContactEmail } from "@/app/actions/send-email"
 import { FAQSection } from "@/components/home/faq-section"
 import { JsonLd } from "@/components/json-ld"
+
+export const metadata: Metadata = {
+  title: "Contact Zerovo Labs | Get in Touch for AI Solutions",
+  description: "Ready to transform your business with AI? Contact Zerovo Labs today. We respond within 24 hours. Let's discuss your project and goals.",
+  keywords: ["contact us", "AI consulting", "project inquiry", "business transformation", "AI solutions contact"],
+  openGraph: {
+    title: "Contact Zerovo Labs | AI Solutions Inquiry",
+    description: "Get in touch with our team to discuss your AI and digital transformation needs.",
+    url: "https://zerovolabs.in/contact",
+    type: "website",
+  },
+  alternates: {
+    canonical: "https://zerovolabs.in/contact",
+  },
+}
 
 export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = useState(false)

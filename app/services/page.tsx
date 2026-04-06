@@ -1,5 +1,6 @@
 "use client"
 
+import type { Metadata } from "next"
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Navigation } from "@/components/navigation"
@@ -9,6 +10,37 @@ import { AutoScrollCarousel } from "@/components/auto-scroll-carousel"
 import { StardustButton } from "@/components/stardust-button"
 import { CalModal } from "@/components/cal-modal"
 import { JsonLd } from "@/components/json-ld"
+
+export const metadata: Metadata = {
+  title: "AI Services | Web Development, Automation & Custom Solutions",
+  description: "Explore our premium AI services: AI-powered web development, automation systems, custom AI solutions, SaaS development, and AI orchestration. Transform your business today.",
+  keywords: [
+    "AI services",
+    "web development",
+    "AI automation",
+    "custom AI",
+    "SaaS development",
+    "machine learning",
+    "AI orchestration",
+    "digital transformation services"
+  ],
+  openGraph: {
+    title: "Premium AI Services | Zerovo Labs",
+    description: "Full-stack AI solutions including web development, automation, custom AI, and SaaS platforms.",
+    url: "https://zerovolabs.in/services",
+    type: "website",
+    images: [
+      {
+        url: "https://zerovolabs.in/og-image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
+  alternates: {
+    canonical: "https://zerovolabs.in/services",
+  },
+}
 import {
   Globe,
   Sparkles,
