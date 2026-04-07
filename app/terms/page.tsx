@@ -1,10 +1,20 @@
+import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { FileText } from "lucide-react"
 
-export const metadata = {
-  title: "Terms of Service | Vagrah AI Agency",
-  description: "Terms and conditions for using our AI-powered services.",
+export const metadata: Metadata = {
+  title: "Terms of Service | Zerovo Labs",
+  description: "Terms and conditions for using Zerovo Labs' AI-powered services. Understand your rights and responsibilities.",
+  keywords: ["terms of service", "terms and conditions", "legal"],
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+  },
+  alternates: {
+    canonical: "https://zerovolabs.in/terms",
+  },
 }
 
 export default function TermsPage() {

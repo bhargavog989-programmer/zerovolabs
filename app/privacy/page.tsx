@@ -1,10 +1,20 @@
+import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ShieldCheck } from "lucide-react"
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Privacy Policy | Zerovo Labs",
-  description: "Our commitment to protecting your privacy and data security.",
+  description: "Our commitment to protecting your privacy and data security. Learn how we handle your personal information responsibly.",
+  keywords: ["privacy policy", "data protection", "security"],
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+  },
+  alternates: {
+    canonical: "https://zerovolabs.in/privacy",
+  },
 }
 
 export default function PrivacyPage() {

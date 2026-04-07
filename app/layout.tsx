@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Outfit } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -14,11 +14,34 @@ const _outfit = Outfit({
   variable: "--font-outfit",
 })
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+}
+
 export const metadata: Metadata = {
-  title: "Zerovo Labs | Premium AI-Powered Digital Solutions",
+  title: "Zerovo Labs | Premium AI Solutions for Business Automation & Web Development",
   description:
-    "Zerovo Labs specializes in AI-powered web development, AI automation, custom AI solutions, and SaaS development. Transform your business with cutting-edge technology.",
-  generator: "v0.app",
+    "Zerovo Labs delivers cutting-edge AI solutions including web development, automation systems, custom AI, and SaaS platforms. Transform your business with intelligent technology. Based in India.",
+  keywords: [
+    "AI solutions",
+    "AI web development",
+    "AI automation",
+    "custom AI",
+    "SaaS development",
+    "artificial intelligence",
+    "machine learning",
+    "digital transformation",
+    "AI agency",
+    "India"
+  ],
+  generator: "Next.js",
   icons: {
     icon: [
       {
@@ -26,9 +49,45 @@ export const metadata: Metadata = {
         type: "image/svg+xml",
       },
     ],
+    apple: "/apple-icon.png",
   },
   verification: {
     google: "YOUR_GOOGLE_VERIFICATION_CODE",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://zerovolabs.in",
+    title: "Zerovo Labs | Premium AI Solutions for Business Transformation",
+    description: "AI-powered web development, automation systems, custom AI solutions, and SaaS platforms to transform your business.",
+    siteName: "Zerovo Labs",
+    images: [
+      {
+        url: "https://zerovolabs.in/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Zerovo Labs - AI Solutions",
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@zerovolabs",
+    creator: "@zerovolabs",
+    title: "Zerovo Labs | Premium AI Solutions",
+    description: "Transform your business with cutting-edge AI solutions and development services.",
+    images: ["https://zerovolabs.in/og-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+    nocache: false,
+  },
+  alternates: {
+    canonical: "https://zerovolabs.in",
   },
 }
 
@@ -40,6 +99,21 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
+        {/* Preconnect to external resources for performance */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.clarity.ms" />
+        
+        {/* Canonical URL */}
+        <link rel="canonical" href="https://zerovolabs.in" />
+        
+        {/* Additional meta tags for SEO */}
+        <meta charSet="utf-8" />
+        <meta httpEquiv="x-ua-compatible" content="ie=edge" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="format-detection" content="telephone=no" />
+        
         {/* Microsoft Clarity */}
         <Script id="clarity-script" strategy="afterInteractive">
           {`
@@ -54,14 +128,22 @@ export default function RootLayout({
           data={{
             "@context": "https://schema.org",
             "@type": "Organization",
+            "@id": "https://zerovolabs.in",
             "name": "Zerovo Labs",
             "url": "https://zerovolabs.in",
             "logo": "https://zerovolabs.in/favicon.svg",
-            "description": "Premium AI-Powered Digital Solutions specializing in web development, automation, and custom AI.",
+            "description": "Premium AI-Powered Digital Solutions specializing in AI web development, automation systems, custom AI solutions, and SaaS development.",
             "sameAs": [
               "https://twitter.com/zerovolabs",
               "https://linkedin.com/company/zerovolabs"
-            ]
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-your-phone",
+              "contactType": "Sales"
+            },
+            "areaServed": "IN",
+            "priceRange": "$$"
           }}
         />
         <JsonLd
