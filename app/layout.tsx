@@ -97,7 +97,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`${_outfit.variable} scroll-smooth bg-background text-foreground`}>
       <head>
         {/* Preconnect to external resources for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -183,6 +183,6 @@ export default function RootLayout({
         <Analytics />
         <SpeedInsights />
       </body>
-    </html >
+    </html>
   )
 }
