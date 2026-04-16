@@ -5,7 +5,7 @@
 
 # next.js
 /.next/
-/out/
+out/
 
 # production
 /build
@@ -25,8 +25,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-
 
 # Dependencies
 node_modules/
@@ -86,3 +84,6 @@ temp/
 # Production
 .next/cache/**/*
 !next.config.js  # (keep this - you need it)
+
+# SEO optimization
+SEO optimization.md
