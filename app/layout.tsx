@@ -177,7 +177,7 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="font-sans antialiased">
+      <body className="bg-background text-foreground font-sans antialiased">
         <ScrollToTop />
         {children}
         <Analytics />
